@@ -1,0 +1,31 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+
+const file = path.join(import.meta.dirname || path.dirname(process.argv[1]), '..', 'catalog.json');
+const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+
+const args = process.argv.slice(2);
+let tag = null;
+let search = null;
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === '--tag' && args[i + 1]) {
+    tag = args[++i];
+  } else if (args[i].startsWith('--tag=')) {
+    tag = args[i].slice(6);
+  } else if (args[i] === '--search' && args[i + 1]) {
+    search = args[++i];
+  } else if (args[i].startsWith('--search=')) {
+    search = args[i].slice(9);
+  }
+}
+
+const results = data.filter((item) => {
+  const matchesTag = !tag || (item.tags || []).includes(tag);
+  const matchesSearch = !search ||
+    item.name.toLowerCase().includes(search.toLowerCase()) ||
+    (item.description || '').toLowerCase().includes(search.toLowerCase());
+  return matchesTag && matchesSearch;
+});
+
+console.log(JSON.stringify(results, null, 2));

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "identity-portal",
+    "name": "Identity Portal",
+    "screenshot": "assets/identity-portal.png",
+    "description": "Self-service identity center with consent/device management.",
+    "dependencies": ["@blackcat/auth", "@blackcat/identity-ui"],
+    "tags": ["identity", "consent", "security"],
+    "actions": ["npm install @blackcat/identity-ui", "connect to blackcat-auth API"]
+  },
+  {
+    "id": "governance-console",
+    "name": "Governance Console",
+    "screenshot": "assets/governance-console.png",
+    "description": "Policy approval queue + audit reporting dashboard.",
+    "dependencies": ["blackcat-governance"],
+    "tags": ["governance", "policy"],
+    "actions": ["npm install @blackcat/frontend-core", "configure governance API base URL"]
+  },
+  {
+    "id": "analytics-dashboard",
+    "name": "Analytics Dashboard",
+    "screenshot": "assets/analytics-dashboard.png",
+    "description": "Cross-stack KPI panels (auth funnels, sync health).",
+    "dependencies": ["blackcat-analytics", "blackcat-observability"],
+    "tags": ["analytics", "dashboard"],
+    "actions": ["npm install @blackcat/frontend-core", "connect to analytics GraphQL API"]
+  }
+]
